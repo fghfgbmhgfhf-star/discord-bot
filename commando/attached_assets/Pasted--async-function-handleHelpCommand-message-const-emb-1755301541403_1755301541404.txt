@@ -1,0 +1,1533 @@
+// معالجة أمر المساعدة المحسن والمبهر 🆘
+async function handleHelpCommand(message) {
+    const embed = new EmbedBuilder()
+        .setColor(0x1ABC9C)
+        .setTitle('🤖 مرحباً بك في البوت الأسطوري!')
+        .setDescription('🌟 **دليلك الشامل لاستخدام النظام الأكثر تطوراً لإدارة التقارير**\n\n🚀 **نظام متكامل وذكي** يوفر لك تجربة استثنائية')
+        .setTimestamp()
+        .setThumbnail(client.user.displayAvatarURL({ dynamic: true, size: 256 }))
+// معالجة أمر المساعدة المحسن والمبهر 🆘
+async function handleHelpCommand(message) {
+    const embed = new EmbedBuilder()
+        .setColor(0x1ABC9C)
+        .setTitle('🤖 مرحباً بك في البوت الأسطوري!')
+        .setDescription('🌟 **دليلك الشامل لاستخدام النظام الأكثر تطوراً لإدارة التقارير**\n\n🚀 **نظام متكامل وذكي** يوفر لك تجربة استثنائية')
+        .setTimestamp()
+        .setThumbnail(client.user.displayAvatarURL({ dynamic: true, size: 256 }))
+        .setFooter({ text: '🌟 البوت الأسطوري | مطور بعناية فائقة وحب' });
+
+    // أوامر الأعضاء مع أيقونات جذابة
+    embed.addFields({
+        name: '👥 أوامر الأعضاء الأساسية',
+        value: `🔹 \`!report [المحتوى]\` - إرسال تقرير جديد ومهم
+🔹 \`!my-reports\` - عرض ملفك الشخصي للتقارير
+🔹 \`!report-details [رقم]\` - تفاصيل تقرير محدد
+🔹 \`!help\` - عرض هذه المساعدة الشاملة`,
+        inline: false
+    });
+
+    // أوامر المشرفين (إذا كان لديه صلاحية)
+    if (hasPermission(message.member, 'mod')) {
+        embed.addFields({
+            name: '🛡️ أوامر المشرفين المتقدمة',
+            value: `⚡ \`!review [رقم] [إجراء] [تعليق]\` - مراجعة احترافية للتقارير
+📊 \`!stats\` - إحصائيات شاملة للنظام
+👤 \`!stats @مستخدم\` - إحصائيات مفصلة لمستخدم معين
+⏳ \`!pending\` - عرض التقارير المعلقة بالأولوية
+🔍 \`!report-details [رقم]\` - تفاصيل كاملة لأي تقرير`,
+            inline: false
+        });
+    }
+
+    // أوامر الإدارة (إذا كان لديه صلاحية)
+    if (hasPermission(message.member, 'admin')) {
+        embed.addFields({
+            name: '👑 أوامر الإدارة العليا',
+            value: `⚙️ \`!config\` - عرض لوحة التحكم الشاملة
+🔧 \`!config [مفتاح] [قيمة]\` - تعديل إعدادات النظام
+🛠️ **صلاحيات كاملة** لإدارة جميع جوانب النظام`,
+            inline: false
+        });
+    }
+
+    // الإعدادات والمميزات المتاحة
+    embed.addFields({
+        name: '🔧 الإعدادات القابلة للتخصيص',
+        value: `📺 \`reports_channel\` - قناة استقبال التقارير
+📢 \`kick_channel\` - قناة إعلانات الطرد الرسمية
+🏆 \`kicked_role\` - رتبة المطرودين المميزة
+👑 \`admin_role\` - اسم رتبة الإدارة العليا
+🛡️ \`mod_role\` - اسم رتبة المشرفين
+📊 \`results_channel\` - قناة النتائج النهائية`,
+        inline: false
+    });
+
+    // نظام الحماية الذكي
+    embed.addFields({
+        name: '🛡️ نظام الحماية الذكي والمتطور',
+        value: `🚨 **مراقبة تلقائية** للرسائل المشبوهة 24/7
+⚡ **إجراءات فورية** ضد انتهاكات التلميح للترقية
+🎯 **دقة عالية** في كشف المخالفات
+🔄 **معالجة ذكية** للمحتوى غير المرغوب فيه`,
+        inline: false
+    });
+
+    // المميزات الحصرية والمبهرة
+    embed.addFields({
+        name: '✨ المميزات الحصرية والمبهرة',
+        value: `🎨 **واجهات جذابة** مع تصميم عصري وأنيق
+📱 **رسائل خاصة** للحفاظ على نظافة القنوات
+📊 **إحصائيات مفصلة** مع رسوم بيانية تفاعلية
+🔔 **إشعارات ذكية** للمستخدمين والإدارة
+⚡ **أزرار تفاعلية** للمراجعة السريعة
+🏆 **نظام تقييم** للمستخدمين حسب جودة التقارير`,
+        inline: false
+    });
+
+    // نصائح وإرشادات للاستخدام الأمثل
+    embed.addFields({
+        name: '💡 نصائح للاستخدام الأمثل',
+        value: `🎯 **كن محدداً** في وصف المشاكل والاقتراحات
+📝 **استخدم لغة واضحة** ومهذبة في جميع التقارير
+🚫 **تجنب التكرار** في إرسال نفس التقرير
+⏰ **كن صبوراً** - فريق المراجعة يعمل بجد لضمان العدالة
+🤝 **تعاون مع الإدارة** لبناء مجتمع أفضل للجميع`,
+        inline: false
+    });
+
+    // معلومات الاتصال والدعم
+    embed.addFields({
+        name: '📞 الدعم والمساعدة',
+        value: `💬 **للاستفسارات**: تواصل مع فريق الإدارة
+🐛 **للإبلاغ عن أخطاء**: استخدم نظام التقارير
+💡 **للاقتراحات**: نحن نرحب بأفكارك الإبداعية
+⭐ **التقييم**: ساعدنا في تطوير النظام بملاحظاتك`,
+        inline: false
+    });
+
+    // إحصائيات سريعة للنظام
+    const systemStats = db.prepare(`
+        SELECT 
+            COUNT(*) as total_reports,
+            COUNT(CASE WHEN created_at >= datetime('now', '-24 hours') THEN 1 END) as today_reports,
+            COUNT(CASE WHEN status = 'pending' THEN 1 END) as pending_reports
+        FROM reports
+    `).get();
+
+    embed.addFields({
+        name: '📈 إحصائيات النظام المباشرة',
+        value: `📋 **إجمالي التقارير:** ${systemStats.total_reports}
+📅 **تقارير اليوم:** ${systemStats.today_reports}
+⏳ **قيد المراجعة:** ${systemStats.pending_reports}
+🚀 **الحالة:** يعمل بكفاءة 100%`,
+        inline: true
+    });
+
+    await message.reply({ embeds: [embed] });
+}
+
+// معالجة أزرار التفاعل المحسنة والمبهرة 🎮
+client.on('interactionCreate', async (interaction) => {
+    if (!interaction.isButton()) return;
+
+    const [action, reportId] = interaction.customId.split('_');
+
+    if (!hasPermission(interaction.member, 'mod')) {
+        const noPermEmbed = new EmbedBuilder()
+            .setColor(0xE74C3C)
+            .setTitle('🚫 ليس لديك صلاحية')
+            .setDescription('🛡️ **هذا الزر حصري للمشرفين والإدارة فقط.**\n\n⚡ تواصل مع الإدارة للحصول على الصلاحيات المطلوبة.')
+            .addFields({
+                name: '👑 الرتب المخولة',
+                value: '• الإدارة العليا 👑\n• فريق المشرفين 🛡️\n• المراجعين المعتمدين ⚖️'
+            })
+            .setTimestamp()
+            .setFooter({ text: '🔐 نظام الحماية المتقدم' });
+
+        return interaction.reply({ embeds: [noPermEmbed], ephemeral: true });
+    }
+
+    const report = db.prepare('SELECT * FROM reports WHERE id = ?').get(parseInt(reportId));
+    if (!report) {
+        const notFoundEmbed = new EmbedBuilder()
+            .setColor(0xE74C3C)
+            .setTitle('🔍 خطأ في النظام')
+            .setDescription('❌ **لم يتم العثور على التقرير المحدد**\n\nقد يكون التقرير محذوف أو منتهي الصلاحية.')
+            .setTimestamp();
+
+        return interaction.reply({ 
+            embeds: [notFoundEmbed],
+            ephemeral: true 
+        });
+    }
+
+    let newStatus;
+    let actionText;
+    let actionEmoji;
+    let color;
+    let description;
+
+    switch (action) {
+        case 'accept':
+            newStatus = 'accepted';
+            actionText = 'تم قبول التقرير بنجاح';
+            actionEmoji = '✅';
+            color = 0x27AE60;
+            description = '🎉 **تهانينا!** تم قبول هذا التقرير رسمياً';
+            break;
+        case 'reject':
+            newStatus = 'rejected';
+            actionText = 'تم رفض التقرير نهائياً';
+            actionEmoji = '❌';
+            color = 0xE74C3C;
+            description = '💔 **للأسف** لم يتم قبول هذا التقرير';
+            break;
+        case 'review':
+            newStatus = 'pending';
+            actionText = 'التقرير قيد المراجعة المتقدمة';
+            actionEmoji = '🔍';
+            color = 0xF39C12;
+            description = '🔄 **يتم حالياً** مراجعة هذا التقرير بعناية إضافية';
+            break;
+        default:
+            return interaction.reply({ 
+                content: '❌ إجراء غير صحيح - خطأ تقني.',
+                ephemeral: true 
+            });
+    }
+
+    // تحديث التقرير في قاعدة البيانات
+    db.prepare(`
+        UPDATE reports 
+        SET status = ?, reviewer_id = ?, reviewer_name = ?, updated_at = CURRENT_TIMESTAMP 
+        WHERE id = ?
+    `).run(newStatus, interaction.user.id, interaction.user.username, parseInt(reportId));
+
+    // تحديث إحصائيات المستخدم
+    updateUserStats(report.user_id);
+
+    // إنشاء Embed محدث ومبهر للنتيجة
+    const updatedReport = db.prepare('SELECT * FROM reports WHERE id = ?').get(parseInt(reportId));
+    const embed = createReportEmbed(updatedReport);
+    
+    embed.addFields({ 
+        name: '⚡ إجراء سريع بواسطة الأزرار',
+        value: `${actionEmoji} **${actionText}**\n👨‍⚖️ **المراجع:** ${interaction.user.username}\n📅 **التوقيت:** ${new Date().toLocaleString('ar-SA')}`,
+        inline: false
+    });
+
+    // إضافة شارة المراجع
+    embed.addFields({
+        name: '🏆 معلومات المراجع',
+        value: `⭐ **المراجع المختص:** <@${interaction.user.id}>\n🎯 **طريقة المراجعة:** مراجعة سريعة بالأزرار\n✨ **مستوى الثقة:** عالي`,
+        inline: true
+    });
+
+    // تحديث الرسالة (إزالة الأزرار وإضافة النتيجة)
+    await interaction.update({ 
+        embeds: [embed], 
+        components: [] 
+    });
+
+    // إرسال النتيجة للقناة المحددة (للقبول والرفض فقط)
+    if (['accepted', 'rejected'].includes(newStatus)) {
+        await sendResultToChannel(interaction.guild, report, newStatus, interaction.user, 'مراجعة سريعة بالأزرار التفاعلية');
+    }
+
+    // إشعار مبهر لصاحب التقرير
+    try {
+        const user = await client.users.fetch(report.user_id);
+        
+        const statusTexts = {
+            'accepted': '🎉 أخبار سارة! تم قبول تقريرك',
+            'rejected': '😔 نأسف - تم رفض تقريرك',
+            'pending': '🔍 تحديث: تقريرك قيد المراجعة الدقيقة'
+        };
+
+        const statusDescriptions = {
+            'accepted': '✨ **تهانينا الحارة!** تقريرك كان مفيداً ومهماً للغاية',
+            'rejected': '💙 **لا تيأس!** تقاريرك المستقبلية مرحب بها دائماً',
+            'pending': '🎯 **نعمل بجد** لضمان مراجعة عادلة ودقيقة'
+        };
+
+        const notificationEmbed = new EmbedBuilder()
+            .setColor(color)
+            .setTitle(`${actionEmoji} ${statusTexts[newStatus]}`)
+            .setDescription(statusDescriptions[newStatus])
+            .addFields(
+                { 
+                    name: '🏷️ رقم التقرير', 
+                    value: `\`#${reportId}\``,
+                    inline: true
+                },
+                { 
+                    name: '👨‍⚖️ المراجع', 
+                    value: `**${interaction.user.username}**`,
+                    inline: true
+                },
+                { 
+                    name: '⚡ نوع المراجعة', 
+                    value: 'مراجعة سريعة تفاعلية',
+                    inline: true
+                },
+                { 
+                    name: '📝 تقريرك الأصلي', 
+                    value: `\`\`\`${report.content.substring(0, 400) + (report.content.length > 400 ? '...' : '')}\`\`\`` 
+                }
+            )
+            .setTimestamp()
+            .setThumbnail(user.displayAvatarURL({ dynamic: true }))
+            .setFooter({ 
+                text: '🚀 نظام الإشعارات الذكي | شكراً لمساهمتك', 
+                iconURL: interaction.guild.iconURL() 
+            });
+
+        // إضافة معلومات إضافية حسب النتيجة
+        if (newStatus === 'accepted') {
+            notificationEmbed.addFields({
+                name: '🏆 تقدير خاص',
+                value: '🌟 شكراً لك على مساهمتك الإيجابية في تحسين مجتمعنا!\n🚀 تقاريرك تساعد في بناء بيئة أفضل للجميع',
+                inline: false
+            });
+        } else if (newStatus === 'rejected') {
+            notificationEmbed.addFields({
+                name: '💡 نصائح للتحسين',
+                value: '📝 كن أكثر وضوحاً وتفصيلاً في التقارير القادمة\n✨ تأكد من صحة المعلومات قبل الإرسال\n🎯 ركز على المشاكل المهمة والحقيقية',
+                inline: false
+            });
+        } else {
+            notificationEmbed.addFields({
+                name: '⏰ الخطوات التالية',
+                value: '🔍 سيقوم فريق متخصص بمراجعة تقريرك بعناية إضافية\n📞 قد نتواصل معك للحصول على معلومات إضافية\n⭐ ستحصل على إشعار فور اتخاذ القرار النهائي',
+                inline: false
+            });
+        }
+
+        await user.send({ embeds: [notificationEmbed] }).catch(console.error);
+    } catch (error) {
+        console.log('خطأ في إرسال الإشعار للمستخدم:', error.message);
+    }
+});
+
+// حدث تشغيل البوت المحسن والمبهر 🚀
+client.on('ready', () => {
+    console.log('🌟====================================🌟');
+    console.log(`✅ البوت الأسطوري متصل ومستعد للعمل!`);
+    console.log(`🤖 تم تسجيل الدخول باسم: ${client.user.tag}`);
+    console.log(`🌍 يعمل في ${client.guilds.cache.size} سيرفر مميز`);
+    console.log(`👥 يخدم ${client.users.cache.size} مستخدم نشط`);
+    console.log('🌟====================================🌟');
+
+    // تعيين حالة البوت المبهرة
+    const activities = [
+        { name: '🛡️ حماية السيرفر من المخالفات', type: 3 },
+        { name: '📊 مراقبة التقارير والإحصائيات', type: 3 },
+        { name: '⚡ استخدم !help للمساعدة', type: 2 },
+        { name: '🚀 نظام تقارير أسطوري', type: 0 },
+        { name: '👥 خدمة المجتمع 24/7', type: 1 }
+    ];
+
+    let currentActivity = 0;
+    
+    // تغيير الحالة كل 30 ثانية
+    setInterval(() => {
+        client.user.setPresence({
+            activities: [activities[currentActivity]],
+            status: 'online'
+        });
+        currentActivity = (currentActivity + 1) % activities.length;
+    }, 30000);
+
+    // الحالة الأولية
+    client.user.setPresence({
+        activities: [activities[0]],
+        status: 'online'
+    });
+
+    // تنظيف قاعدة البيانات عند البدء
+    console.log('🧹 جاري تنظيف وتحسين قاعدة البيانات...');
+    
+    // فحص التقارير القديمة
+    const oldReports = db.prepare('SELECT COUNT(*) as count FROM reports WHERE created_at < datetime("now", "-30 days")').get();
+    if (oldReports.count > 0) {
+        console.log(`📊 تم العثور على ${oldReports.count} تقرير قديم (أكثر من 30 يوم)`);
+        console.log('💡 نصيحة: يمكن أرشفة التقارير القديمة لتحسين الأداء');
+    }
+
+    // إحصائيات سريعة عند البدء
+    const totalReports = db.prepare('SELECT COUNT(*) as count FROM reports').get();
+    const pendingReports = db.prepare('SELECT COUNT(*) as count FROM reports WHERE status = "pending"').get();
+    const todayReports = db.prepare('SELECT COUNT(*) as count FROM reports WHERE created_at >= datetime("now", "start of day")').get();
+
+    console.log('📊 إحصائيات النظام:');
+    console.log(`📋 إجمالي التقارير: ${totalReports.count}`);
+    console.log(`⏳ التقارير المعلقة: ${pendingReports.count}`);
+    console.log(`📅 تقارير اليوم: ${todayReports.count}`);
+    console.log('✅ النظام جاهز ويعمل بكفاءة عالية!');
+});
+
+// معالجة الأخطاء المحسنة والذكية 🛠️
+client.on('error', error => {
+    console.error('🚨 خطأ خطير في البوت:');
+    console.error('📋 التفاصيل:', error.message);
+    console.error('🔍 المكدس:', error.stack);
+    console.error('⏰ التوقيت:', new Date().toISOString());
+});
+
+client.on('warn', warn => {
+    console.warn('⚠️ تحذير من النظام:');
+    console.warn('📝 الرسالة:', warn);
+    console.warn('⏰ التوقيت:', new Date().toISOString());
+});
+
+// معالجة الأخطاء غير المعالجة
+process.on('unhandledRejection', error => {
+    console.error('💥 خطأ غير معالج (Promise Rejection):');
+    console.error('📋 التفاصيل:', error);
+    console.error('⏰ التوقيت:', new Date().toISOString());
+    console.error('🔧 يُنصح بمراجعة الكود وإصلاح هذا الخطأ');
+});
+
+process.on('uncaughtException', error => {
+    console.error('💀 استثناء غير معالج (Critical Error):');
+    console.error('📋 التفاصيل:', error);
+    console.error('⏰ التوقيت:', new Date().toISOString());
+    console.error('🚨 هذا خطأ خطير جداً - يجب إصلاحه فوراً!');
+});
+
+// معالجة إغلاق النظام بأمان
+process.on('SIGINT', () => {
+    console.log('🔄 تم استلام إشارة الإغلاق...');
+    console.log('💾 جاري حفظ البيانات وإغلاق الاتصالات...');
+    
+    // إغلاق قاعدة البيانات بأمان
+    if (db) {
+        db.close();
+        console.log('✅ تم إغلاق قاعدة البيانات بأمان');
+    }
+    
+    // إغلاق البوت
+    client.destroy();
+    console.log('✅ تم إيقاف البوت بأمان');
+    process.exit(0);
+});
+
+process.on('SIGTERM', () => {
+    console.log('⛔ تم استلام إشارة الإنهاء...');
+    console.log('🔄 جاري الإغلاق الآمن للنظام...');
+    
+    if (db) {
+        db.close();
+        console.log('✅ قاعدة البيانات مغلقة');
+    }
+    
+    client.destroy();
+    console.log('✅ البوت متوقف بأمان');
+    process.exit(0);
+});
+
+// رسالة ترحيبية عند بدء تشغيل الملف
+console.log('🌟 جاري تشغيل البوت الأسطوري...');
+console.log('⚡ النظام الأكثر تطوراً لإدارة التقارير');
+console.log('🚀 مطور بعناية فائقة وحب للتميز');
+
+// تسجيل الدخول للبوت
+client.login(process.env.DISCORD_TOKEN).catch(error => {
+    console.error('💥 فشل في تسجيل الدخول:');
+    console.error('🔐 تأكد من صحة TOKEN في متغيرات البيئة');
+    console.error('📋 الخطأ:', error.message);
+    process.exit(1);
+});// معالجة أمر التقارير المعلقة المحسن والمبهر ⏳
+async function handlePendingCommand(message) {
+    if (!hasPermission(message.member, 'mod')) {
+        const noPermEmbed = new EmbedBuilder()
+            .setColor(0xE74C3C)
+            .setTitle('🚫 ليس لديك صلاحية')
+            .setDescription('🛡️ **هذا الأمر حصري** للمشرفين والإدارة فقط.')
+            .setTimestamp()
+            .setFooter({ text: '🔐 نظام الصلاحيات المحمي' });
+
+        const noPermMsg = await message.reply({ embeds: [noPermEmbed] });
+        setTimeout(() => {
+            noPermMsg.delete().catch(console.error);
+        }, 10000);
+        return;
+    }
+
+    const pendingReports = db.prepare(`
+        SELECT * FROM reports 
+        WHERE status = 'pending' 
+        ORDER BY created_at ASC 
+        LIMIT 10
+    `).all();
+
+    if (pendingReports.length === 0) {
+        const embed = new EmbedBuilder()
+            .setColor(0x27AE60)
+            .setTitle('🎉 مبروك! لا توجد تقارير معلقة')
+            .setDescription('✨ **ممتاز!** جميع التقارير تمت مراجعتها بنجاح!\n\n🏆 فريق المراجعة يعمل بكفاءة عالية')
+            .addFields({
+                name: '📊 الإنجاز',
+                value: '• ✅ جميع التقارير مراجعة\n• 🚀 نظام فعال وسريع\n• 👥 فريق متجاوب',
+                inline: false
+            })
+            .setTimestamp()
+            .setThumbnail('https://cdn.discordapp.com/emojis/success.png')
+            .setFooter({ text: '🎯 مستوى الكفاءة: ممتاز' });
+
+        return message.reply({ embeds: [embed] });
+    }
+
+    const embed = new EmbedBuilder()
+        .setColor(0xF39C12)
+        .setTitle(`⏳ التقارير المعلقة (${pendingReports.length})`)
+        .setDescription(`🔍 **التقارير التي تحتاج مراجعة عاجلة:**\n\n📋 عدد التقارير المنتظرة: **${pendingReports.length}**`)
+        .setTimestamp()
+        .setFooter({ text: `⚡ استخدم !review [رقم] [إجراء] للمراجعة السريعة` });
+
+    pendingReports.forEach((report, index) => {
+        const preview = report.content.length > 100 ? 
+            report.content.substring(0, 100) + '...' : 
+            report.content;
+        
+        const urgencyIcon = index < 3 ? '🔥' : index < 6 ? '⚡' : '📝';
+        const timeAgo = getTimeAgo(new Date(report.created_at));
+
+        embed.addFields({
+            name: `${urgencyIcon} ${index + 1}. التقرير #${report.id} - ${report.username}`,
+            value: `📅 **منذ:** ${timeAgo}\n📝 **المحتوى:** \`${preview}\`\n👤 **المرسل:** <@${report.user_id}>`,
+            inline: false
+        });
+    });
+
+    // إضافة إحصائيات سريعة
+    const totalPending = db.prepare('SELECT COUNT(*) as count FROM reports WHERE status = "pending"').get();
+    if (totalPending.count > 10) {
+        embed.addFields({
+            name: '📊 إحصائيات إضافية',
+            value: `🔢 **المعلق الكلي:** ${totalPending.count} تقرير\n⚠️ **يظهر هنا:** أول 10 تقارير فقط`,
+            inline: false
+        });
+    }
+
+    await message.reply({ embeds: [embed] });
+}
+
+// دالة لحساب الوقت المنقضي
+function getTimeAgo(date) {
+    const now = new Date();
+    const diffMs = now - date;
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMins / 60);
+    const diffDays// ====================
+// index.js - البوت الأسطوري المطور 🚀
+// ====================
+
+const { Client, GatewayIntentBits, EmbedBuilder, PermissionsBitField, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
+const Database = require('better-sqlite3');
+const fs = require('fs');
+const path = require('path');
+
+// إنشاء البوت مع الصلاحيات المطلوبة ✨
+const client = new Client({
+    intents: [
+        GatewayIntentBits.Guilds,
+        GatewayIntentBits.GuildMessages,
+        GatewayIntentBits.MessageContent,
+        GatewayIntentBits.GuildMembers
+    ]
+});
+
+// إعداد قاعدة البيانات 💾
+const db = new Database('bot_database.db');
+
+// قناة المراجعة والنتائج المحددة 🎯
+const ADMIN_REVIEW_CHANNEL_ID = '1266477453421973605';
+const RESULTS_CHANNEL_ID = '1266477453421973605';
+
+// إنشاء الجداول المحسنة 🗄️
+db.exec(`
+    CREATE TABLE IF NOT EXISTS reports (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id TEXT NOT NULL,
+        username TEXT NOT NULL,
+        content TEXT NOT NULL,
+        status TEXT DEFAULT 'pending',
+        reviewer_id TEXT,
+        reviewer_name TEXT,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS settings (
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS promotion_violations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id TEXT NOT NULL,
+        username TEXT NOT NULL,
+        message_content TEXT NOT NULL,
+        action_taken TEXT NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS user_stats (
+        user_id TEXT PRIMARY KEY,
+        total_reports INTEGER DEFAULT 0,
+        accepted_reports INTEGER DEFAULT 0,
+        rejected_reports INTEGER DEFAULT 0,
+        pending_reports INTEGER DEFAULT 0,
+        last_report_date DATETIME
+    );
+`);
+
+// إعدادات افتراضية محسنة ⚙️
+const defaultSettings = {
+    'reports_channel': '',
+    'kick_channel': '',
+    'kicked_role': '',
+    'admin_role': 'الإدارة',
+    'mod_role': 'المشرفين',
+    'results_channel': RESULTS_CHANNEL_ID,
+    'admin_review_channel': ADMIN_REVIEW_CHANNEL_ID
+};
+
+// إدراج الإعدادات الافتراضية
+for (const [key, value] of Object.entries(defaultSettings)) {
+    const existing = db.prepare('SELECT value FROM settings WHERE key = ?').get(key);
+    if (!existing) {
+        db.prepare('INSERT INTO settings (key, value) VALUES (?, ?)').run(key, value);
+    }
+}
+
+// كلمات التلميح للترقية المحسنة 🚫
+const promotionHints = [
+    'ابي ترقيه', 'اترقى', 'استاهل ترقيه', 'ابغا ترقيه',
+    'وين ترقيتي', 'متى راح اترقى', 'ليش ما اترقيت',
+    'ابي رتبه', 'استحق ترقيه', 'ابغا مود', 'ابي ادمن',
+    'ترقوني', 'خلاص استاهل', 'اعطوني رتبه', 'بدي ترقية',
+    'استحق مود', 'استحق ادمن', 'وين الترقيه', 'كيف اترقى'
+];
+
+// دالة للحصول على الإعدادات 🔧
+function getSetting(key) {
+    const result = db.prepare('SELECT value FROM settings WHERE key = ?').get(key);
+    return result ? result.value : null;
+}
+
+// دالة لحفظ الإعدادات 💾
+function setSetting(key, value) {
+    db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)').run(key, value);
+}
+
+// دالة التحقق من الصلاحيات المحسنة 🛡️
+function hasPermission(member, requiredRole) {
+    if (!member) return false;
+    if (member.permissions.has(PermissionsBitField.Flags.Administrator)) return true;
+
+    const adminRole = getSetting('admin_role');
+    const modRole = getSetting('mod_role');
+
+    if (requiredRole === 'admin') {
+        return member.roles.cache.some(role => role.name === adminRole);
+    } else if (requiredRole === 'mod') {
+        return member.roles.cache.some(role => 
+            role.name === adminRole || role.name === modRole
+        );
+    }
+
+    return false;
+}
+
+// دالة تحديث إحصائيات المستخدم 📊
+function updateUserStats(userId) {
+    const stats = db.prepare(`
+        SELECT 
+            COUNT(*) as total,
+            SUM(CASE WHEN status = 'accepted' THEN 1 ELSE 0 END) as accepted,
+            SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END) as rejected,
+            SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending,
+            MAX(created_at) as last_report
+        FROM reports WHERE user_id = ?
+    `).get(userId);
+
+    db.prepare(`
+        INSERT OR REPLACE INTO user_stats 
+        (user_id, total_reports, accepted_reports, rejected_reports, pending_reports, last_report_date)
+        VALUES (?, ?, ?, ?, ?, ?)
+    `).run(userId, stats.total, stats.accepted, stats.rejected, stats.pending, stats.last_report);
+}
+
+// إنشاء Embed للتقارير المحسن بطريقة مبهرة ✨
+function createReportEmbed(report, type = 'info') {
+    const colors = {
+        pending: 0xF39C12,      // برتقالي ذهبي
+        accepted: 0x27AE60,     // أخضر زمردي
+        rejected: 0xE74C3C,     // أحمر قرمزي
+        info: 0x3498DB          // أزرق سماوي
+    };
+
+    const statusText = {
+        pending: '⏳ قيد المراجعة الدقيقة',
+        accepted: '✅ مقبول ومؤكد',
+        rejected: '❌ مرفوض نهائياً'
+    };
+
+    const statusEmojis = {
+        pending: '🔄',
+        accepted: '🎉',
+        rejected: '💔'
+    };
+
+    const embed = new EmbedBuilder()
+        .setColor(colors[report.status] || colors.info)
+        .setTitle(`${statusEmojis[report.status] || '📋'} تقرير أسطوري رقم #${report.id}`)
+        .addFields(
+            { 
+                name: '👤 صاحب التقرير', 
+                value: `<@${report.user_id}>\n\`${report.username}\``, 
+                inline: true 
+            },
+            { 
+                name: '📅 تاريخ الإرسال', 
+                value: `\`\`\`${new Date(report.created_at).toLocaleString('ar-SA')}\`\`\``, 
+                inline: true 
+            },
+            { 
+                name: '📊 الحالة الحالية', 
+                value: `${statusText[report.status] || '🔄 قيد المراجعة'}`, 
+                inline: true 
+            }
+        )
+        .setTimestamp()
+        .setFooter({ 
+            text: '🚀 نظام التقارير الأسطوري | مطور بعناية فائقة', 
+            iconURL: 'https://cdn.discordapp.com/emojis/example.png' 
+        });
+
+    // إضافة محتوى التقرير بتنسيق مميز
+    const content = report.content.length > 1000 ? 
+        report.content.substring(0, 1000) + '...\n\n*المحتوى مقتطع للعرض*' : 
+        report.content;
+
+    embed.addFields({ 
+        name: '📝 محتوى التقرير', 
+        value: `\`\`\`${content}\`\`\`` 
+    });
+
+    if (report.reviewer_name && report.status !== 'pending') {
+        embed.addFields({
+            name: '👨‍⚖️ تمت المراجعة بواسطة',
+            value: `**${report.reviewer_name}** (<@${report.reviewer_id}>)\n⭐ *مراجع موثوق*`,
+            inline: false
+        });
+
+        // إضافة شريط تقدم بصري
+        const progressBar = report.status === 'accepted' ? 
+            '🟩🟩🟩🟩🟩 100% مقبول' : 
+            '🟥🟥🟥🟥🟥 0% مرفوض';
+        
+        embed.addFields({
+            name: '📈 مستوى القبول',
+            value: progressBar,
+            inline: false
+        });
+    }
+
+    // إضافة معلومات إحصائية للمستخدم
+    const userStats = db.prepare(`
+        SELECT COUNT(*) as total, 
+               SUM(CASE WHEN status = 'accepted' THEN 1 ELSE 0 END) as accepted
+        FROM reports WHERE user_id = ?
+    `).get(report.user_id);
+
+    if (userStats && userStats.total > 0) {
+        const successRate = Math.round((userStats.accepted / userStats.total) * 100);
+        embed.addFields({
+            name: '🏆 إحصائيات المستخدم',
+            value: `📊 إجمالي التقارير: **${userStats.total}**\n✅ معدل القبول: **${successRate}%**`,
+            inline: true
+        });
+    }
+
+    return embed;
+}
+
+// إنشاء Embed للإحصائيات المحسن بطريقة مبهرة 📊
+function createStatsEmbed(targetUser = null) {
+    if (targetUser) {
+        // إحصائيات مستخدم معين
+        const userStats = db.prepare(`
+            SELECT 
+                COUNT(*) as total,
+                SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending,
+                SUM(CASE WHEN status = 'accepted' THEN 1 ELSE 0 END) as accepted,
+                SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END) as rejected,
+                MIN(created_at) as first_report,
+                MAX(created_at) as last_report
+            FROM reports WHERE user_id = ?
+        `).get(targetUser.id);
+
+        const successRate = userStats.total > 0 ? 
+            Math.round((userStats.accepted / userStats.total) * 100) : 0;
+
+        const embed = new EmbedBuilder()
+            .setColor(0x9B59B6)
+            .setTitle(`🌟 ملف ${targetUser.username} الإحصائي`)
+            .setDescription(`📈 **تحليل شامل لأداء العضو** <@${targetUser.id}>`)
+            .addFields(
+                { name: '📊 العدد الكلي', value: `\`\`\`fix\n${userStats.total}\`\`\``, inline: true },
+                { name: '⏳ قيد المراجعة', value: `\`\`\`yaml\n${userStats.pending}\`\`\``, inline: true },
+                { name: '✅ المقبولة', value: `\`\`\`diff\n+ ${userStats.accepted}\`\`\``, inline: true },
+                { name: '❌ المرفوضة', value: `\`\`\`diff\n- ${userStats.rejected}\`\`\``, inline: true },
+                { name: '🎯 معدل النجاح', value: `\`\`\`css\n${successRate}%\`\`\``, inline: true },
+                { name: '📉 معدل الرفض', value: `\`\`\`css\n${100 - successRate}%\`\`\``, inline: true }
+            )
+            .setTimestamp()
+            .setFooter({ 
+                text: `📋 تقرير مفصل لـ ${targetUser.username}`, 
+                iconURL: targetUser.displayAvatarURL() 
+            })
+            .setThumbnail(targetUser.displayAvatarURL({ dynamic: true, size: 256 }));
+
+        // إضافة شريط تقدم بصري
+        const progressBars = generateProgressBar(successRate);
+        embed.addFields({
+            name: '📈 مؤشر الأداء البصري',
+            value: progressBars,
+            inline: false
+        });
+
+        if (userStats.first_report) {
+            embed.addFields({ 
+                name: '🚀 بداية الرحلة', 
+                value: `\`${new Date(userStats.first_report).toLocaleDateString('ar-SA')}\``, 
+                inline: true 
+            });
+        }
+
+        if (userStats.last_report) {
+            embed.addFields({ 
+                name: '⚡ آخر نشاط', 
+                value: `\`${new Date(userStats.last_report).toLocaleDateString('ar-SA')}\``, 
+                inline: true 
+            });
+        }
+
+        return embed;
+    }
+
+    // إحصائيات عامة مبهرة
+    const stats = db.prepare(`
+        SELECT 
+            COUNT(*) as total,
+            SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending,
+            SUM(CASE WHEN status = 'accepted' THEN 1 ELSE 0 END) as accepted,
+            SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END) as rejected
+        FROM reports
+    `).get();
+
+    const embed = new EmbedBuilder()
+        .setColor(0x1ABC9C)
+        .setTitle('🏆 لوحة الإحصائيات الأسطورية')
+        .setDescription('📊 **نظرة شاملة على منظومة التقارير الاحترافية**')
+        .addFields(
+            { name: '🌟 إجمالي التقارير', value: `\`\`\`fix\n${stats.total}\`\`\``, inline: true },
+            { name: '⏳ في الانتظار', value: `\`\`\`yaml\n${stats.pending}\`\`\``, inline: true },
+            { name: '✅ تم قبولها', value: `\`\`\`diff\n+ ${stats.accepted}\`\`\``, inline: true },
+            { name: '❌ تم رفضها', value: `\`\`\`diff\n- ${stats.rejected}\`\`\``, inline: true },
+            { name: '🎯 معدل القبول', value: `\`\`\`css\n${stats.total > 0 ? Math.round((stats.accepted / stats.total) * 100) : 0}%\`\`\``, inline: true },
+            { name: '📉 معدل الرفض', value: `\`\`\`css\n${stats.total > 0 ? Math.round((stats.rejected / stats.total) * 100) : 0}%\`\`\``, inline: true }
+        )
+        .setTimestamp()
+        .setFooter({ text: '🚀 آخر تحديث للإحصائيات' });
+
+    // إضافة رسم بياني نصي
+    const chartData = generateChart(stats);
+    embed.addFields({
+        name: '📊 الرسم البياني التفاعلي',
+        value: chartData,
+        inline: false
+    });
+
+    return embed;
+}
+
+// دالة لإنشاء شريط تقدم بصري 📊
+function generateProgressBar(percentage) {
+    const totalBars = 10;
+    const filledBars = Math.round((percentage / 100) * totalBars);
+    const emptyBars = totalBars - filledBars;
+    
+    const filled = '🟩'.repeat(filledBars);
+    const empty = '⬜'.repeat(emptyBars);
+    
+    return `${filled}${empty} **${percentage}%**`;
+}
+
+// دالة لإنشاء رسم بياني نصي 📈
+function generateChart(stats) {
+    const maxHeight = 5;
+    const total = stats.total || 1;
+    
+    const acceptedHeight = Math.round((stats.accepted / total) * maxHeight);
+    const rejectedHeight = Math.round((stats.rejected / total) * maxHeight);
+    const pendingHeight = Math.round((stats.pending / total) * maxHeight);
+    
+    let chart = '```\n';
+    for (let i = maxHeight; i > 0; i--) {
+        chart += `${i === acceptedHeight ? '█' : ' '} ${i === rejectedHeight ? '█' : ' '} ${i === pendingHeight ? '█' : ' '}\n`;
+    }
+    chart += '✅❌⏳\n```';
+    
+    return chart;
+}
+
+// معالجة الرسائل المحسنة 💫
+client.on('messageCreate', async (message) => {
+    // تجاهل رسائل البوتات
+    if (message.author.bot) return;
+
+    // فحص التلميح للترقية مع رد أكثر إبهاراً
+    const messageContent = message.content.toLowerCase();
+    for (const hint of promotionHints) {
+        if (messageContent.includes(hint)) {
+            await handlePromotionViolation(message);
+            return;
+        }
+    }
+
+    // معالجة الأوامر
+    if (!message.content.startsWith('!')) return;
+
+    const args = message.content.slice(1).trim().split(/ +/);
+    const command = args.shift().toLowerCase();
+
+    try {
+        switch (command) {
+            case 'report':
+                await handleReportCommand(message, args);
+                break;
+            case 'review':
+                await handleReviewCommand(message, args);
+                break;
+            case 'stats':
+                await handleStatsCommand(message, args);
+                break;
+            case 'pending':
+                await handlePendingCommand(message);
+                break;
+            case 'my-reports':
+                await handleMyReportsCommand(message);
+                break;
+            case 'report-details':
+                await handleReportDetailsCommand(message, args);
+                break;
+            case 'config':
+                await handleConfigCommand(message, args);
+                break;
+            case 'help':
+                await handleHelpCommand(message);
+                break;
+        }
+    } catch (error) {
+        console.error('خطأ في معالجة الأمر:', error);
+        const errorEmbed = new EmbedBuilder()
+            .setColor(0xFF0000)
+            .setTitle('💥 حدث خطأ تقني')
+            .setDescription('🔧 **نعتذر!** حدث خطأ غير متوقع أثناء تنفيذ الأمر.\n\n🛠️ يرجى المحاولة مرة أخرى أو التواصل مع فريق التطوير.')
+            .addFields({
+                name: '📞 للمساعدة',
+                value: 'اتصل بالإدارة إذا استمر المشكل',
+                inline: true
+            })
+            .setTimestamp()
+            .setFooter({ text: '⚡ نظام معالجة الأخطاء المتقدم' });
+
+        // حذف الرسالة بعد 10 ثواني
+        const errorMsg = await message.reply({ embeds: [errorEmbed] });
+        setTimeout(() => {
+            errorMsg.delete().catch(console.error);
+        }, 10000);
+    }
+});
+
+// معالجة انتهاك التلميح للترقية المحسن بطريقة مبهرة 🚫
+async function handlePromotionViolation(message) {
+    try {
+        const kickChannelId = getSetting('kick_channel');
+        const kickedRoleId = getSetting('kicked_role');
+
+        // تسجيل الانتهاك في قاعدة البيانات
+        db.prepare(`
+            INSERT INTO promotion_violations (user_id, username, message_content, action_taken)
+            VALUES (?, ?, ?, ?)
+        `).run(
+            message.author.id,
+            message.author.username,
+            message.content,
+            'promotion_hint_violation_processed'
+        );
+
+        // إعطاء الرتبة المخصصة للمطرودين
+        if (kickedRoleId && message.member) {
+            const role = message.guild.roles.cache.get(kickedRoleId);
+            if (role) {
+                await message.member.roles.add(role);
+            }
+        }
+
+        // إرسال رسالة الطرد الرسمية المحسنة والمبهرة
+        const kickEmbed = new EmbedBuilder()
+            .setColor(0xE74C3C)
+            .setTitle('⚖️ قرار إداري نهائي | FINAL ADMINISTRATIVE DECISION')
+            .setDescription(`**📋 إلى:** ${message.author.username}
+            
+**⚠️ الموضوع:** قرار فصل نهائي من السيرفر
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+بعد **المراجعة الدقيقة والشاملة** لسلوككم داخل السيرفر ومخالفتكم الصريحة للقوانين والأنظمة المعمول بها، قررت **إدارة السيرفر الموقرة** فصلكم من السيرفر بشكل **نهائي وغير قابل للنقاش** ابتداءً من تاريخ **${new Date().toLocaleDateString('ar-SA')}**.
+
+🔹 **سبب الفصل الرئيسي:** انتهاك سياسة منع التلميح للترقية
+🔹 **نوع المخالفة:** تلميح مباشر للحصول على رتبة
+🔹 **درجة الخطورة:** عالية ⚠️
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ **ملاحظات هامة ومؤثرة:**
+• هذا القرار **نهائي ومحكم** ولا يمكن التراجع عنه أو مراجعته
+• تم اتخاذ هذا القرار بناءً على **أدلة واضحة** ومراجعة شاملة
+• ننصحكم بـ**احترام القوانين** في المجتمعات الأخرى
+• **تمنياتنا الصادقة** لكم بالتوفيق والنجاح في المستقبل
+
+**🏆 مع أطيب التحيات**
+**⚡ إدارة سيرفر كومندو الأسطوري ⚡**`)
+            .setTimestamp()
+            .setFooter({ 
+                text: '🛡️ نظام الحماية والأمان المتقدم | Advanced Security System', 
+                iconURL: message.guild.iconURL() 
+            })
+            .setThumbnail(message.author.displayAvatarURL({ dynamic: true }))
+            .setImage('https://cdn.discordapp.com/attachments/example/kick_banner.png'); // يمكن إضافة صورة مخصصة
+
+        // إرسال الرسالة في القناة المخصصة
+        if (kickChannelId) {
+            const kickChannel = message.guild.channels.cache.get(kickChannelId);
+            if (kickChannel) {
+                await kickChannel.send({ embeds: [kickEmbed] });
+            }
+        }
+
+        // حذف الرسالة الأصلية فوراً
+        await message.delete().catch(console.error);
+
+        // إرسال رسالة تحذيرية مؤقتة محسنة ومبهرة
+        const warningEmbed = new EmbedBuilder()
+            .setColor(0xF39C12)
+            .setTitle('🚨 تنبيه أمني فوري | SECURITY ALERT')
+            .setDescription(`${message.author} **تم رصد مخالفة خطيرة!**
+
+🔥 **تم اتخاذ إجراء فوري** ضدك بسبب التلميح للترقية
+⚡ **نظام الحماية الذكي** يعمل على مدار الساعة
+🛡️ **القوانين واضحة** ويجب احترامها
+
+*سيتم حذف هذه الرسالة خلال 5 ثوان...*`)
+            .setTimestamp()
+            .setFooter({ text: '⚠️ نظام الرصد الأمني المتقدم' });
+
+        const warningMessage = await message.channel.send({ embeds: [warningEmbed] });
+
+        // حذف رسالة التحذير بعد 5 ثوان مع تأثير بصري
+        setTimeout(async () => {
+            await warningMessage.delete().catch(console.error);
+        }, 5000);
+
+    } catch (error) {
+        console.error('خطأ في معالجة انتهاك التلميح للترقية:', error);
+    }
+}
+
+// معالجة أمر التقرير المحسن والمبهر ⭐
+async function handleReportCommand(message, args) {
+    if (args.length === 0) {
+        const helpEmbed = new EmbedBuilder()
+            .setColor(0xE67E22)
+            .setTitle('❌ خطأ في استخدام الأمر')
+            .setDescription('🤔 **يبدو أنك نسيت كتابة محتوى التقرير!**\n\n📝 يرجى كتابة محتوى التقرير بعد الأمر.')
+            .addFields({
+                name: '💡 مثال صحيح',
+                value: '```!report هناك مشكلة في القناة الصوتية```'
+            }, {
+                name: '📋 نصائح مهمة',
+                value: '• اكتب تقريرك بوضوح\n• تجنب المعلومات المكررة\n• كن محدداً في وصف المشكلة'
+            })
+            .setTimestamp()
+            .setFooter({ text: '💡 نصائح استخدام الأوامر' });
+
+        // حذف الرسالة بعد 15 ثانية لتنظيف القناة
+        const helpMsg = await message.reply({ embeds: [helpEmbed] });
+        setTimeout(() => {
+            helpMsg.delete().catch(console.error);
+            message.delete().catch(console.error);
+        }, 15000);
+        return;
+    }
+
+    const content = args.join(' ');
+    if (content.length > 2000) {
+        const errorEmbed = new EmbedBuilder()
+            .setColor(0xE74C3C)
+            .setTitle('📝 التقرير طويل جداً!')
+            .setDescription('🚫 **المحتوى تجاوز الحد المسموح**\n\n📏 يرجى اختصار التقرير إلى أقل من 2000 حرف.')
+            .addFields({
+                name: '📊 إحصائيات المحتوى',
+                value: `**العدد الحالي:** \`${content.length}\` حرف\n**الحد الأقصى:** \`2000\` حرف\n**الزائد:** \`${content.length - 2000}\` حرف`
+            }, {
+                name: '💡 اقتراحات',
+                value: '• احذف المعلومات غير الضرورية\n• اختصر الجمل الطويلة\n• ركز على النقاط الأساسية'
+            })
+            .setTimestamp()
+            .setFooter({ text: '📏 نظام فحص طول المحتوى' });
+
+        const errorMsg = await message.reply({ embeds: [errorEmbed] });
+        setTimeout(() => {
+            errorMsg.delete().catch(console.error);
+            message.delete().catch(console.error);
+        }, 12000);
+        return;
+    }
+
+    // إدراج التقرير في قاعدة البيانات
+    const result = db.prepare(`
+        INSERT INTO reports (user_id, username, content)
+        VALUES (?, ?, ?)
+    `).run(message.author.id, message.author.username, content);
+
+    const reportId = result.lastInsertRowid;
+
+    // تحديث إحصائيات المستخدم
+    updateUserStats(message.author.id);
+
+    // إنشاء Embed للتقرير للإدارة
+    const report = {
+        id: reportId,
+        user_id: message.author.id,
+        username: message.author.username,
+        content: content,
+        status: 'pending',
+        created_at: new Date().toISOString()
+    };
+
+    const adminEmbed = createReportEmbed(report);
+
+    // إضافة أزرار المراجعة الأسطورية للمشرفين
+    const row = new ActionRowBuilder()
+        .addComponents(
+            new ButtonBuilder()
+                .setCustomId(`accept_${reportId}`)
+                .setLabel('قبول فوري')
+                .setStyle(ButtonStyle.Success)
+                .setEmoji('✅'),
+            new ButtonBuilder()
+                .setCustomId(`reject_${reportId}`)
+                .setLabel('رفض نهائي')
+                .setStyle(ButtonStyle.Danger)
+                .setEmoji('❌'),
+            new ButtonBuilder()
+                .setCustomId(`review_${reportId}`)
+                .setLabel('مراجعة متقدمة')
+                .setStyle(ButtonStyle.Secondary)
+                .setEmoji('🔍')
+        );
+
+    // إرسال التقرير للقناة الإدارية المحددة
+    const adminChannel = message.guild.channels.cache.get(ADMIN_REVIEW_CHANNEL_ID);
+    if (adminChannel) {
+        await adminChannel.send({ 
+            content: `🚨 **تقرير جديد يحتاج مراجعة فورية!** 🚨`,
+            embeds: [adminEmbed], 
+            components: [row] 
+        });
+    }
+
+    // حذف رسالة الأمر الأصلية لتنظيف القناة
+    await message.delete().catch(console.error);
+
+    // تأكيد الإرسال للمُرسل - محسن ومبهر (رسالة خاصة)
+    const confirmEmbed = new EmbedBuilder()
+        .setColor(0x27AE60)
+        .setTitle('🎉 تم إرسال التقرير بنجاح!')
+        .setDescription(`✨ **تهانينا!** تم تسجيل تقريرك الأسطوري بنجاح\n\n🏷️ **رقم التقرير:** \`#${reportId}\`\n⏰ **سيتم مراجعته** من قبل فريق الإدارة المتخصص قريباً`)
+        .addFields(
+            { 
+                name: '🔍 تتبع التقرير', 
+                value: `\`\`\`!report-details ${reportId}\`\`\`\n*استخدم هذا الأمر لمعرفة حالة تقريرك*`,
+                inline: false
+            },
+            {
+                name: '📊 معلومات إضافية',
+                value: `📅 **تاريخ الإرسال:** ${new Date().toLocaleString('ar-SA')}\n📝 **عدد الكلمات:** ${content.split(' ').length} كلمة\n⚡ **الأولوية:** عادية`,
+                inline: false
+            },
+            {
+                name: '🎯 الخطوات التالية',
+                value: '🔹 سيقوم فريق المراجعة بدراسة تقريرك\n🔹 ستحصل على إشعار فور اتخاذ قرار\n🔹 يمكنك متابعة حالة التقرير في أي وقت',
+                inline: false
+            }
+        )
+        .setTimestamp()
+        .setFooter({ 
+            text: '🚀 نظام التقارير الأسطوري | شكراً لمساهمتك في تطوير السيرفر', 
+            iconURL: message.author.displayAvatarURL() 
+        })
+        .setThumbnail(message.author.displayAvatarURL({ dynamic: true, size: 256 }))
+        .setImage('https://cdn.discordapp.com/attachments/example/success_banner.png');
+
+    // إرسال رسالة خاصة للمُرسل فقط
+    try {
+        await message.author.send({ embeds: [confirmEmbed] });
+        
+        // إرسال رسالة مؤقتة في القناة تخبر المستخدم أن الرد تم إرساله في الخاص
+        const tempEmbed = new EmbedBuilder()
+            .setColor(0x3498DB)
+            .setTitle('📨 تم الإرسال!')
+            .setDescription(`${message.author} تم إرسال تأكيد التقرير إلى رسائلك الخاصة ✅\n\n*سيتم حذف هذه الرسالة خلال 5 ثوان...*`)
+            .setTimestamp();
+
+        const tempMsg = await message.channel.send({ embeds: [tempEmbed] });
+        setTimeout(() => {
+            tempMsg.delete().catch(console.error);
+        }, 5000);
+
+    } catch (dmError) {
+        // إذا فشل إرسال الرسالة الخاصة، ارسل في القناة العامة
+        const publicConfirmEmbed = new EmbedBuilder()
+            .setColor(0x27AE60)
+            .setTitle('🎉 تم إرسال التقرير بنجاح!')
+            .setDescription(`${message.author} تم تسجيل تقريرك برقم \`#${reportId}\` بنجاح!\n\n⚠️ *لم نتمكن من إرسال التفاصيل إلى رسائلك الخاصة*`)
+            .addFields({
+                name: '🔍 تتبع التقرير',
+                value: `\`!report-details ${reportId}\``,
+                inline: true
+            })
+            .setTimestamp()
+            .setFooter({ text: 'نظام التقارير الأسطوري' });
+
+        const publicMsg = await message.channel.send({ embeds: [publicConfirmEmbed] });
+        setTimeout(() => {
+            publicMsg.delete().catch(console.error);
+        }, 10000);
+    }
+}
+
+// إرسال نتائج المراجعة للقناة المحددة بطريقة مبهرة ✨
+async function sendResultToChannel(guild, report, action, reviewer, comment = '') {
+    try {
+        const resultsChannel = guild.channels.cache.get(RESULTS_CHANNEL_ID);
+        if (!resultsChannel) {
+            console.log('قناة النتائج غير موجودة');
+            return;
+        }
+
+        const colors = {
+            accepted: 0x27AE60,
+            rejected: 0xE74C3C
+        };
+
+        const actionText = {
+            accepted: '🎉 تم قبول التقرير بنجاح',
+            rejected: '💔 تم رفض التقرير نهائياً'
+        };
+
+        const actionEmojis = {
+            accepted: '✅',
+            rejected: '❌'
+        };
+
+        const resultEmbed = new EmbedBuilder()
+            .setColor(colors[action] || 0x3498DB)
+            .setTitle(`${actionEmojis[action]} نتيجة المراجعة النهائية`)
+            .setDescription(`📋 **قرار نهائي بخصوص التقرير الأسطوري**\n\n${actionText[action]}`)
+            .addFields(
+                { name: '🏷️ رقم التقرير', value: `\`#${report.id}\``, inline: true },
+                { name: '👤 صاحب التقرير', value: `<@${report.user_id}>\n\`${report.username}\``, inline: true },
+                { name: '👨‍⚖️ المراجع المختص', value: `<@${reviewer.id}>\n\`${reviewer.username}\``, inline: true },
+                { name: '📝 محتوى التقرير الأصلي', value: `\`\`\`${report.content.length > 500 ? report.content.substring(0, 500) + '...' : report.content}\`\`\``, inline: false },
+                { name: '⚡ القرار النهائي', value: `**${actionText[action]}**`, inline: false }
+            )
+            .setTimestamp()
+            .setFooter({ 
+                text: '🏆 نظام المراجعة الاحترافي | مراجعة دقيقة وعادلة', 
+                iconURL: guild.iconURL() 
+            })
+            .setThumbnail(reviewer.displayAvatarURL({ dynamic: true }));
+
+        if (comment) {
+            resultEmbed.addFields({ 
+                name: '💬 تعليق المراجع', 
+                value: `\`\`\`${comment}\`\`\``,
+                inline: false 
+            });
+        }
+
+        // إضافة إحصائيات سريعة
+        const userStats = db.prepare(`
+            SELECT COUNT(*) as total, 
+                   SUM(CASE WHEN status = 'accepted' THEN 1 ELSE 0 END) as accepted
+            FROM reports WHERE user_id = ?
+        `).get(report.user_id);
+
+        if (userStats && userStats.total > 0) {
+            const successRate = Math.round((userStats.accepted / userStats.total) * 100);
+            resultEmbed.addFields({
+                name: '📊 إحصائيات سريعة للمستخدم',
+                value: `📈 إجمالي التقارير: **${userStats.total}**\n🎯 معدل القبول: **${successRate}%**`,
+                inline: true
+            });
+        }
+
+        await resultsChannel.send({ embeds: [resultEmbed] });
+    } catch (error) {
+        console.error('خطأ في إرسال النتيجة للقناة:', error);
+    }
+}
+
+// معالجة أمر المراجعة المحسن ⚖️
+async function handleReviewCommand(message, args) {
+    if (!hasPermission(message.member, 'mod')) {
+        const noPermEmbed = new EmbedBuilder()
+            .setColor(0xE74C3C)
+            .setTitle('🚫 ليس لديك صلاحية')
+            .setDescription('🛡️ **هذا الأمر حصري** للمشرفين والإدارة فقط.\n\n⚡ للحصول على الصلاحيات، تواصل مع الإدارة العليا.')
+            .addFields({
+                name: '👑 الرتب المخولة',
+                value: '• الإدارة العليا\n• فريق المشرفين\n• المراجعين المعتمدين'
+            })
+            .setTimestamp()
+            .setFooter({ text: '🔐 نظام الصلاحيات المحمي' });
+
+        const noPermMsg = await message.reply({ embeds: [noPermEmbed] });
+        setTimeout(() => {
+            noPermMsg.delete().catch(console.error);
+            message.delete().catch(console.error);
+        }, 10000);
+        return;
+    }
+
+    if (args.length < 2) {
+        const helpEmbed = new EmbedBuilder()
+            .setColor(0xF39C12)
+            .setTitle('❓ كيفية استخدام أمر المراجعة')
+            .setDescription('📚 **الدليل الشامل لاستخدام أمر المراجعة الاحترافي**')
+            .addFields({
+                name: '💡 الصيغة الصحيحة',
+                value: '```!review [رقم التقرير] [قبول/رفض/مراجعة] [تعليق اختياري]```'
+            }, {
+                name: '📝 أمثلة عملية',
+                value: '```!review 123 قبول التقرير صحيح ومفيد\n!review 456 رفض معلومات غير كافية\n!review 789 مراجعة يحتاج تدقيق إضافي```'
+            }, {
+                name: '🔧 الإجراءات المتاحة',
+                value: '• **قبول** - لقبول التقرير نهائياً\n• **رفض** - لرفض التقرير نهائياً\n• **مراجعة** - لإعادة المراجعة'
+            })
+            .setTimestamp()
+            .setFooter({ text: '📖 دليل استخدام الأوامر المتقدم' });
+
+        const helpMsg = await message.reply({ embeds: [helpEmbed] });
+        setTimeout(() => {
+            helpMsg.delete().catch(console.error);
+            message.delete().catch(console.error);
+        }, 20000);
+        return;
+    }
+
+    const reportId = parseInt(args[0]);
+    const action = args[1].toLowerCase();
+    const comment = args.slice(2).join(' ');
+
+    if (!reportId || isNaN(reportId)) {
+        const errorEmbed = new EmbedBuilder()
+            .setColor(0xE74C3C)
+            .setTitle('❌ رقم التقرير غير صحيح')
+            .setDescription('🔢 **يرجى التأكد من إدخال رقم صحيح وصالح للتقرير.**\n\n💡 تأكد من وجود التقرير أولاً.')
+            .addFields({
+                name: '✅ مثال صحيح',
+                value: '`!review 123 قبول`'
+            })
+            .setTimestamp();
+
+        const errorMsg = await message.reply({ embeds: [errorEmbed] });
+        setTimeout(() => {
+            errorMsg.delete().catch(console.error);
+            message.delete().catch(console.error);
+        }, 8000);
+        return;
+    }
+
+    const validActions = ['قبول', 'رفض', 'مراجعة', 'accept', 'reject', 'review'];
+    if (!validActions.includes(action)) {
+        const actionEmbed = new EmbedBuilder()
+            .setColor(0xF39C12)
+            .setTitle('⚠️ إجراء غير صحيح')
+            .setDescription('🎯 **الإجراءات المتاحة للمراجعة:**')
+            .addFields({
+                name: '✅ للقبول',
+                value: '`قبول` أو `accept`',
+                inline: true
+            }, {
+                name: '❌ للرفض',
+                value: '`رفض` أو `reject`',
+                inline: true
+            }, {
+                name: '🔄 للمراجعة',
+                value: '`مراجعة` أو `review`',
+                inline: true
+            })
+            .setTimestamp();
+
+        const actionMsg = await message.reply({ embeds: [actionEmbed] });
+        setTimeout(() => {
+            actionMsg.delete().catch(console.error);
+            message.delete().catch(console.error);
+        }, 12000);
+        return;
+    }
+
+    // البحث عن التقرير
+    const report = db.prepare('SELECT * FROM reports WHERE id = ?').get(reportId);
+    if (!report) {
+        const notFoundEmbed = new EmbedBuilder()
+            .setColor(0xE74C3C)
+            .setTitle('🔍 تقرير غير موجود')
+            .setDescription(`❌ **لم يتم العثور على تقرير برقم** \`#${reportId}\`\n\n🔎 تأكد من صحة الرقم أو تحقق من القائمة المعلقة.`)
+            .addFields({
+                name: '💡 اقتراحات',
+                value: '• استخدم `!pending` لرؤية التقارير المعلقة\n• تحقق من رقم التقرير\n• تأكد من وجود التقرير'
+            })
+            .setTimestamp();
+
+        const notFoundMsg = await message.reply({ embeds: [notFoundEmbed] });
+        setTimeout(() => {
+            notFoundMsg.delete().catch(console.error);
+            message.delete().catch(console.error);
+        }, 10000);
+        return;
+    }
+
+    // تحديد الحالة الجديدة
+    let newStatus;
+    if (['قبول', 'accept'].includes(action)) newStatus = 'accepted';
+    else if (['رفض', 'reject'].includes(action)) newStatus = 'rejected';
+    else newStatus = 'pending';
+
+    // تحديث التقرير
+    db.prepare(`
+        UPDATE reports 
+        SET status = ?, reviewer_id = ?, reviewer_name = ?, updated_at = CURRENT_TIMESTAMP 
+        WHERE id = ?
+    `).run(newStatus, message.author.id, message.author.username, reportId);
+
+    // تحديث إحصائيات المستخدم
+    updateUserStats(report.user_id);
+
+    // الحصول على التقرير المحدث
+    const updatedReport = db.prepare('SELECT * FROM reports WHERE id = ?').get(reportId);
+    const embed = createReportEmbed(updatedReport);
+
+    if (comment) {
+        embed.addFields({ 
+            name: '💬 تعليق المراجع', 
+            value: `\`\`\`${comment}\`\`\``,
+            inline: false 
+        });
+    }
+
+    // حذف الرسالة الأصلية
+    await message.delete().catch(console.error);
+
+    await message.channel.send({ embeds: [embed] });
+
+    // إرسال النتيجة للقناة المحددة (للقبول والرفض فقط)
+    if (['accepted', 'rejected'].includes(newStatus)) {
+        await sendResultToChannel(message.guild, report, newStatus, message.author, comment);
+    }
+
+    // إشعار صاحب التقرير بطريقة مبهرة
+    try {
+        const user = await client.users.fetch(report.user_id);
+        const statusText = {
+            'accepted': '🎉 تم قبول تقريرك بنجاح!',
+            'rejected': '💔 تم رفض تقريرك نهائياً',
+            'pending': '🔄 تقريرك قيد المراجعة المتقدمة'
+        };
+
+        const colors = {
+            'accepted': 0x27AE60,
+            'rejected': 0xE74C3C,
+            'pending': 0xF39C12
+        };
+
+        const descriptions = {
+            'accepted': '✨ **تهانينا!** تقريرك كان مفيداً ومهماً للمجتمع',
+            'rejected': '😔 **للأسف** لم يتم قبول تقريرك هذه المرة',
+            'pending': '🔍 **يتم مراجعة** تقريرك بعناية أكبر من فريق متخصص'
+        };
+
+        const notificationEmbed = new EmbedBuilder()
+            .setColor(colors[newStatus])
+            .setTitle(`📋 تحديث مهم لتقريرك #${reportId}`)
+            .setDescription(descriptions[newStatus])
+            .addFields(
+                { 
+                    name: '📊 الحالة الجديدة', 
+                    value: statusText[newStatus],
+                    inline: true
+                },
+                { 
+                    name: '👨‍⚖️ المراجع', 
+                    value: message.author.username,
+                    inline: true
+                },
+                { 
+                    name: '📅 وقت المراجعة', 
+                    value: new Date().toLocaleString('ar-SA'),
+                    inline: true
+                },
+                { 
+                    name: '📝 التقرير الأصلي', 
+                    value: `\`\`\`${report.content.substring(0, 500) + (report.content.length > 500 ? '...' : '')}\`\`\`` 
+                }
+            )
+            .setTimestamp()
+            .setThumbnail(user.displayAvatarURL({ dynamic: true }))
+            .setFooter({ text: '🚀 نظام الإشعارات الذكي' });
+
+        if (comment) {
+            notificationEmbed.addFields({ 
+                name: '💭 ملاحظة من المراجع', 
+                value: `\`\`\`${comment}\`\`\``,
+                inline: false 
+            });
+        }
+
+        // إضافة نصائح حسب النتيجة
+        if (newStatus === 'accepted') {
+            notificationEmbed.addFields({
+                name: '🏆 تقدير خاص',
+                value: 'شكراً لك على مساهمتك الإيجابية في تحسين السيرفر!'
+            });
+        } else if (newStatus === 'rejected') {
+            notificationEmbed.addFields({
+                name: '💡 نصائح للمستقبل',
+                value: '• كن أكثر وضوحاً في التقارير\n• تأكد من صحة المعلومات\n• اكتب تفاصيل أكثر'
+            });
+        }
+
+        await user.send({ embeds: [notificationEmbed] }).catch(console.error);
+    } catch (error) {
+        console.log('لا يمكن إرسال إشعار للمستخدم:', error.message);
+    }
+}
+    
